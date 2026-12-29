@@ -1,4 +1,4 @@
-# Astrid: The Seven Millennium Prize Problems
+# Astrid
 
 An interactive, editorial web monograph covering all seven Clay Mathematics Institute Millennium Prize Problems. Built with plain HTML, CSS, and JavaScript (no framework or build step required), featuring interactive Canvas simulations, plain-word breakdowns of the mathematics, worked examples, historical chronologies, foundational research papers, and status notes as of 21 December 2026.
 
@@ -47,15 +47,9 @@ problems.js                 Interactive simulations for the other six problems
 meteor-grid.js              3D-projected interactive Meteor Grid background engine
 ```
 
-## Running Locally
+## Deployment
 
-No build tools or package installation needed. Open `index.html` directly in any modern browser, or serve the folder locally:
-
-```bash
-python -m http.server 8000
-```
-
-Then visit `http://localhost:8000`.
+This is a static site with no build step or dependencies. Deploy directly on Vercel by importing the repository with the default settings (Framework Preset: **Other**, Build Command: none, Output Directory: root).
 
 ## Contact
 
@@ -63,7 +57,3 @@ Have feedback, corrections, or want to reach out?
 
 - **Email:** [muskangujar220104@gmail.com](mailto:muskangujar220104@gmail.com)
 - **Medium:** [medium.com/@muskangujar_](https://medium.com/@muskangujar_)
-
-## Credits
-
-Created by Muskan (2026), built with help from Claude and Antigravity. Linked research papers, official Clay Mathematics Institute descriptions, and Wikipedia articles belong to their respective authors.
