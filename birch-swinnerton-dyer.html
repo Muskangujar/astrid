@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Birch and Swinnerton-Dyer · Millennium Prize Problem #4</title>
+    <meta name="description"
+        content="Interactive guide to the Birch and Swinnerton-Dyer conjecture: elliptic curve prime-counting simulator, L-functions, history, AI proof claim status, and sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+    <script src="problems.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html">Index</a>
+                <a href="poincare.html">01 Poincaré</a>
+                <a href="riemann.html">02 Riemann</a>
+                <a href="navier-stokes.html">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html" aria-current="page">04 BSD</a>
+                <a href="yang-mills.html">05 Yang–Mills</a>
+                <a href="p-vs-np.html">06 P vs NP</a>
+                <a href="hodge.html">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="article-page">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">All 7 Problems</a>
+            <span>/</span>
+            <span>#4 Birch and Swinnerton-Dyer</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-eyebrow">
+                <span>Problem #04</span>
+                <span>•</span>
+                <span class="badge badge-claimed">AI proof claimed</span>
+            </div>
+            <h1>Birch and Swinnerton-Dyer Conjecture</h1>
+            <p class="hero-lead">When does a curve have infinitely many fraction solutions?</p>
+            <div class="facts-grid">
+                <div class="fact">
+                    <div class="fact-label">Proposed</div>
+                    <div class="fact-value">Early 1960s (Cambridge)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Field</div>
+                    <div class="fact-value">Arithmetic Geometry</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Key tool</div>
+                    <div class="fact-value">Elliptic curves &amp; L-functions</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Prize status</div>
+                    <div class="fact-value">AI proof claimed (Dec 2026)</div>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">E</div>
+        </section>
+
+        <nav class="toc-bar" aria-label="On this page">
+            <a href="#intuition">Basic understanding</a>
+            <a href="#interactive">Interactive lab</a>
+            <a href="#maths">The maths</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#impact">Why it matters</a>
+            <a href="#status">Status &amp; AI</a>
+            <a href="#sources">Read more</a>
+        </nav>
+
+        <section class="content-section" id="intuition">
+            <h2>Basic Understanding</h2>
+            <p>
+                Ever since ancient Greece, mathematicians have tried to find fraction (rational) solutions to polynomial
+                equations. For lines and circles, it&rsquo;s easy. For cubic curves called
+                <a href="https://en.wikipedia.org/wiki/Elliptic_curve"><strong>elliptic curves</strong></a> (typically
+                written <em>y² = x³ + ax + b</em>), the situation explodes in mystery: some have only a handful of
+                rational points, while others have infinitely many generated by a hidden addition rule.
+            </p>
+            <div class="callout analogy">
+                <div class="callout-title">Listening to Clock Arithmetic</div>
+                <p>
+                    Instead of hunting for infinitely big fractions directly, Birch and Swinnerton-Dyer used an early
+                    Cambridge computer (EDSAC) to count how many solutions each curve has on tiny &ldquo;clocks&rdquo; of
+                    prime size <em>p</em> (arithmetic modulo <em>p</em>). They noticed a breathtaking pattern: curves
+                    with infinitely many fraction solutions tend to have <em>more</em> clock solutions than average, so
+                    a running product climbs steadily as <em>p</em> grows!
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="interactive">
+            <h2>Play With It: Counting Solutions Modulo Primes</h2>
+            <p class="lead-note">
+                Toggle between three congruent-number curves of ranks 0, 1, and 2, and extend the prime ceiling
+                <em>p</em> to watch the Birch–Swinnerton-Dyer running product separate finite from infinite solutions.
+            </p>
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">BSD Running Product Explorer</span>
+                    <span class="lab-hint">∏ (N<sub>p</sub> / p) for odd primes p ≤ N</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="c_bsd" width="680" height="310"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="bsdLess">Fewer primes</button>
+                    <button class="btn btn-primary" type="button" id="bsdMore">More primes</button>
+                    <label class="slider-wrap">
+                        <span>Max p</span>
+                        <input type="range" id="bsdSlider" min="50" max="600" step="10" value="250">
+                    </label>
+                    <button class="btn" type="button" id="bsdNext">Next curve</button>
+                </div>
+                <output class="lab-output" id="t_bsd"></output>
+            </div>
+        </section>
+
+        <section class="content-section" id="maths">
+            <h2>The Maths</h2>
+            <p>
+                By Mordell&rsquo;s theorem, the rational points <em>E(ℚ)</em> on an elliptic curve form a finitely
+                generated abelian group <em>E(ℚ) ≅ ℤʳ ⊕ T</em>, where <em>T</em> is a finite torsion group and
+                <em>r</em> is the <strong>rank</strong>. The conjecture links this algebraic rank to an analytic
+                invariant: the order of vanishing of the Hasse–Weil L-function <em>L(E, s)</em> at <em>s = 1</em>:
+            </p>
+            <div class="math-block">rank E(ℚ) = ord<sub>s=1</sub> L(E, s)</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                Count how many times <em>L(E, s)</em> hits zero at the point <em>s = 1</em> (just like <code>(s−1)²</code>
+                has order 2 at <code>s = 1</code>). BSD predicts that exact number tells you how many independent
+                infinite-order fraction solutions live on the curve.
+            </div>
+            <div class="glossary">
+                <div class="glossary-item"><span class="sym">rank E(ℚ)</span>Number of independent infinite-order rational points (0 ⇒ finite solutions, ≥ 1 ⇒ infinitely many).</div>
+                <div class="glossary-item"><span class="sym">L(E, s)</span>Complex function assembled from modulo-<em>p</em> point counts <em>N<sub>p</sub></em> across every prime <em>p</em>.</div>
+                <div class="glossary-item"><span class="sym">ord<sub>s=1</sub></span>How strongly <em>L(E, s)</em> vanishes at <em>s = 1</em> (0 if nonzero, 1 for a simple zero, 2 for a double zero…).</div>
+            </div>
+            <div class="math-example">
+                <p class="math-example-label">Tiny concrete check: counting on a mod-5 clock</p>
+                <p>
+                    Take <em>y² = x³ − x</em> modulo <em>p = 5</em>. Try each <em>x ∈ {0, 1, 2, 3, 4}</em>:
+                    <code>x=0,1,4</code> give <code>y²≡0</code> (one solution each: <code>y=0</code>);
+                    <code>x=2</code> gives <code>y²≡6≡1</code> (two solutions: <code>y=1,4</code>);
+                    <code>x=3</code> gives <code>y²≡24≡4</code> (two solutions: <code>y=2,3</code>).
+                    Add 1 point at infinity and you get <code>N₅ = 8</code>. Repeat for thousands of primes and plug
+                    them into <em>L(E, s)</em> to reveal the curve&rsquo;s rank.
+                </p>
+            </div>
+            <h3>A Classic Example: Congruent Numbers</h3>
+            <p>
+                A whole number <em>n</em> is a <strong>congruent number</strong> if it is the area of a right triangle
+                with rational sides (for example, <em>n = 6</em> from the 3–4–5 triangle, and <em>n = 5</em> from
+                3/2–20/3–41/6). Astonishingly, <em>n</em> is congruent if and only if the elliptic curve
+                <em>y² = x³ − n²x</em> has positive rank! The three curves in the simulator above correspond to
+                <em>n = 1</em> (rank 0), <em>n = 5</em> (rank 1), and a rank-2 curve <em>y² = x³ − 82x</em>.
+            </p>
+        </section>
+
+        <section class="content-section" id="timeline">
+            <h2>History &amp; Milestones</h2>
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-year">1922</div>
+                    <div class="timeline-text"><strong>Mordell&rsquo;s theorem</strong> proves all rational points on an elliptic curve can be generated from a finite starting set.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">Early 1960s</div>
+                    <div class="timeline-text"><strong>EDSAC computer experiments:</strong> Bryan Birch and Peter Swinnerton-Dyer discover the local-to-global pattern connecting point counts modulo <em>p</em> to rank.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1977</div>
+                    <div class="timeline-text"><strong>Coates–Wiles</strong> proves the first major partial result: for curves with complex multiplication, <em>L(E, 1) ≠ 0</em> implies finite rank.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1983–1989</div>
+                    <div class="timeline-text"><strong>Gross–Zagier &amp; Kolyvagin</strong> prove BSD in full for analytic rank 0 and 1 over ℚ, the crown jewel of 20th-century elliptic curve theory.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">Oct–Dec 2026</div>
+                    <div class="timeline-text"><strong>OpenAI claims:</strong> Partial results appear in October 2026, followed by a claimed proof in December 2026 awaiting independent scrutiny.</div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section" id="impact">
+            <h2>Why It Matters</h2>
+            <div class="cards-2">
+                <div class="mini-card">
+                    <h3>A Local-to-Global Miracle</h3>
+                    <p>BSD would let mathematicians determine global rational solutions purely from analytic information built out of local prime-by-prime arithmetic.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Deciding Ancient Puzzles</h3>
+                    <p>Combined with Tunnell&rsquo;s theorem, BSD provides a complete, finite recipe for checking whether any integer is the area of a rational right triangle.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Modern Cryptography</h3>
+                    <p>Elliptic curves underpin modern HTTPS, messaging apps, and digital signatures; deeper insight into curve structure drives arithmetic security research.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Bridge to Langlands</h3>
+                    <p>BSD stands at the heart of the Langlands program, linking algebraic geometry, modular forms, and generalized zeta/L-functions.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="status">
+            <h2>Status &amp; How AI Fits In</h2>
+            <div class="callout claimed">
+                <div class="callout-title">Status on 21 December 2026: AI Proof Claimed, Not Yet Accepted</div>
+                <p>
+                    OpenAI published partial results in <strong>October 2026</strong> and claimed a proof in
+                    <strong>December 2026</strong>. The claim is very new and has had little independent review.
+                </p>
+            </div>
+            <p class="lead-note">
+                Until mathematicians carefully verify every step of the manuscripts and Lean files, and confirm they
+                address the exact full Clay statement including arbitrary rank, the conjecture remains unclaimed for
+                the Millennium Prize.
+            </p>
+        </section>
+
+        <section class="content-section" id="sources">
+            <h2>Research Papers &amp; Sources</h2>
+            <ul class="ref-list">
+                <li>
+                    <a href="https://doi.org/10.1515/crll.1965.218.79">Birch &amp; Swinnerton-Dyer (1965): Notes on elliptic curves. II</a>
+                    <span class="ref-tag">Crelle</span>
+                    <span class="ref-note">Original paper stating the conjecture after their EDSAC computer experiments.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1007/BF01388809">Gross &amp; Zagier (1986): Heegner points and derivatives of L-series</a>
+                    <span class="ref-tag">Invent. Math.</span>
+                    <span class="ref-note">Links the derivative <em>L&prime;(E, 1)</em> directly to the height of rational Heegner points.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1007/978-0-8176-4574-8_11">Kolyvagin (1990): Euler Systems</a>
+                    <span class="ref-tag">Birkhäuser</span>
+                    <span class="ref-note">Introduces Euler systems to settle BSD for analytic rank 0 and 1 (combined with Gross–Zagier).</span>
+                </li>
+                <li>
+                    <a href="https://github.com/openai/math">OpenAI manuscripts and Lean files (GitHub)</a>
+                    <span class="ref-tag">Lean</span>
+                </li>
+                <li>
+                    <a href="https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/">Clay Mathematics Institute: Birch and Swinnerton-Dyer Conjecture</a>
+                    <span class="ref-tag">Official</span>
+                </li>
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture">Wikipedia: Birch and Swinnerton-Dyer conjecture</a>
+                    <span class="ref-tag">Overview</span>
+                </li>
+            </ul>
+        </section>
+
+        <nav class="pager" aria-label="Problem pagination">
+            <a href="navier-stokes.html">
+                <span class="pager-dir">← Previous problem</span>
+                <span class="pager-title">#3 Navier–Stokes</span>
+            </a>
+            <a class="pager-next" href="yang-mills.html">
+                <span class="pager-dir">Next problem →</span>
+                <span class="pager-title">#5 Yang–Mills &amp; Mass Gap</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="index.html">All seven problems</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan. Built with help from Claude &amp; Antigravity.</span>
+        </div>
+    </footer>
+</body>
+
+</html>

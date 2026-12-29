@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Yang–Mills and Mass Gap · Millennium Prize Problem #5</title>
+    <meta name="description"
+        content="Interactive guide to Yang–Mills existence and the mass gap: quantum field theory intuition, mass-gap wave analogy, history, partial AI claim status, and sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+    <script src="problems.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html">Index</a>
+                <a href="poincare.html">01 Poincaré</a>
+                <a href="riemann.html">02 Riemann</a>
+                <a href="navier-stokes.html">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html">04 BSD</a>
+                <a href="yang-mills.html" aria-current="page">05 Yang–Mills</a>
+                <a href="p-vs-np.html">06 P vs NP</a>
+                <a href="hodge.html">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="article-page">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">All 7 Problems</a>
+            <span>/</span>
+            <span>#5 Yang–Mills and Mass Gap</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-eyebrow">
+                <span>Problem #05</span>
+                <span>•</span>
+                <span class="badge badge-partial">Only half claimed</span>
+            </div>
+            <h1>Yang–Mills Existence &amp; Mass Gap</h1>
+            <p class="hero-lead">Does particle theory hold up, with a minimum mass?</p>
+            <div class="facts-grid">
+                <div class="fact">
+                    <div class="fact-label">Introduced</div>
+                    <div class="fact-value">1954 (Yang &amp; Mills)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Field</div>
+                    <div class="fact-value">Quantum Field Theory</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Two parts</div>
+                    <div class="fact-value">Existence + Mass gap (Δ &gt; 0)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Prize status</div>
+                    <div class="fact-value">Existence claimed; gap open</div>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">Δ</div>
+        </section>
+
+        <nav class="toc-bar" aria-label="On this page">
+            <a href="#intuition">Basic understanding</a>
+            <a href="#interactive">Interactive lab</a>
+            <a href="#maths">The maths</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#impact">Why it matters</a>
+            <a href="#status">Status &amp; AI</a>
+            <a href="#sources">Read more</a>
+        </nav>
+
+        <section class="content-section" id="intuition">
+            <h2>Basic Understanding</h2>
+            <p>
+                The <strong>Standard Model</strong> of particle physics (the most accurately tested theory in science)
+                is built out of <a href="https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory">Yang–Mills gauge
+                theories</a>. They describe the strong force holding atomic nuclei together and the weak force behind
+                radioactive decay.
+            </p>
+            <p>
+                Here is the shocking catch: although physicists compute predictions to incredible precision using
+                supercomputers and approximations, mathematicians have not yet proved that a 4D quantum Yang–Mills
+                theory even exists in a completely rigorous way, <em>nor</em> proved its most famous observed feature,
+                the <strong>mass gap</strong>.
+            </p>
+            <div class="callout analogy">
+                <div class="callout-title">Why Photons Travel Forever, While Nuclei Are Tiny</div>
+                <p>
+                    Electromagnetism has massless photons, so you can make a radio wave with as tiny an energy as you
+                    want, giving the electric force infinite range. The strong nuclear force, though built from
+                    massless-looking gluons, acts only inside an atomic nucleus because its lightest observable
+                    particle bundles (&ldquo;glueballs&rdquo;) have a strict minimum positive mass <strong>Δ &gt; 0</strong>.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="interactive">
+            <h2>Play With It: Mass Gap Analogy</h2>
+            <p class="lead-note">
+                This standing wave is a classical analogy for a quantum field mode with dispersion
+                <em>ω = √(k² + Δ²)</em>. Raising Δ creates a minimum energy floor above the vacuum (<em>E = 0</em>)
+                and makes the field oscillate faster even at long wavelengths.
+            </p>
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">Vacuum vs. Energy Floor Gauge</span>
+                    <span class="lab-hint">Compare Δ = 0 (massless) vs. Δ &gt; 0 (gapped)</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="c_yang" width="680" height="310"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="yangLess">Less mass</button>
+                    <button class="btn btn-primary" type="button" id="yangMore">More mass</button>
+                    <label class="slider-wrap">
+                        <span>Mass gap Δ</span>
+                        <input type="range" id="yangSlider" min="0" max="100" value="35">
+                    </label>
+                </div>
+                <output class="lab-output" id="t_yang"></output>
+            </div>
+        </section>
+
+        <section class="content-section" id="maths">
+            <h2>The Maths</h2>
+            <p>
+                The Clay problem asks us, for any compact simple gauge group <em>G</em> (such as <em>SU(3)</em> for the
+                strong force), to construct a quantum Yang–Mills theory on ℝ⁴ satisfying the Wightman (or
+                Osterwalder–Schrader) axioms <strong>and</strong> to prove that its Hamiltonian <em>H</em> has a strictly
+                positive spectral gap above the vacuum energy 0:
+            </p>
+            <div class="math-block">spec(H) ∩ (0, Δ) = ∅ &nbsp; for some &nbsp; Δ &gt; 0</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                <em>spec(H)</em> is the list of all allowed energies in the theory. Empty space (the vacuum) sits at
+                energy <code>0</code>. The formula demands a strictly forbidden energy gap from <code>0</code> up to
+                some positive floor <code>Δ</code>, meaning no particle can exist with tiny near-zero energy.
+            </div>
+            <p>Classically, the dynamics come from the Yang–Mills action built from the curvature <em>F<sub>μν</sub></em> of a gauge connection <em>A<sub>μ</sub></em>:</p>
+            <div class="math-block">S<sub>YM</sub> = −¼ ∫ Tr(F<sub>μν</sub> F<sup>μν</sup>) d⁴x</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                This is the electric-and-magnetic energy density summed across all of 4D spacetime. In Maxwell&rsquo;s
+                theory of light, photons ignore each other; in Yang–Mills theory, the trace <code>Tr(F²)</code> mixes
+                multiple force fields so gluons tug on themselves, generating the mass gap.
+            </div>
+            <div class="glossary">
+                <div class="glossary-item"><span class="sym">G</span>Compact simple Lie group encoding internal symmetry (e.g., color charge in SU(3)).</div>
+                <div class="glossary-item"><span class="sym">F<sub>μν</sub></span>Non-abelian field strength: unlike light, these force carriers interact with themselves.</div>
+                <div class="glossary-item"><span class="sym">Δ &gt; 0</span>The mass gap: the lowest nonzero energy eigenvalue of the quantum Hamiltonian <em>H</em>.</div>
+            </div>
+            <div class="math-example">
+                <p class="math-example-label">Tiny concrete analogy: guitar string vs. heavy chain</p>
+                <p>
+                    By <em>E = mc²</em>, a mass gap is simply an energy gap. For massless light (<code>Δ = 0</code>),
+                    you can make a radio wave with almost zero energy just by stretching its wavelength. In a gapped
+                    theory (<code>Δ &gt; 0</code>), even the longest, calmest ripple still costs at least <code>Δ</code>
+                    units of energy, which forces the interaction to die out exponentially with distance.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="timeline">
+            <h2>History &amp; Milestones</h2>
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-year">1954</div>
+                    <div class="timeline-text"><strong>Yang and Mills</strong> generalize Maxwell&rsquo;s electromagnetism to non-abelian gauge symmetries.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1973</div>
+                    <div class="timeline-text"><strong>Asymptotic freedom:</strong> Gross, Wilczek, and Politzer show the strong force grows weaker at high energy and stronger at long range (2004 Nobel Prize).</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1974</div>
+                    <div class="timeline-text"><strong>Lattice QCD:</strong> Kenneth Wilson puts gauge fields on a discrete spacetime grid, giving overwhelming numerical evidence for the mass gap.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">2000</div>
+                    <div class="timeline-text"><strong>Millennium Prize:</strong> Jaffe and Witten formalize both halves of the challenge: rigorous 4D existence and Δ &gt; 0.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">Oct 2026</div>
+                    <div class="timeline-text"><strong>Half claimed:</strong> OpenAI submits a Lean proof; a working group judges that it proves existence, while leaving the mass gap open.</div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section" id="impact">
+            <h2>Why It Matters</h2>
+            <div class="cards-2">
+                <div class="mini-card">
+                    <h3>Foundation of the Standard Model</h3>
+                    <p>Proving Yang–Mills rigorously puts our deepest theory of matter on solid mathematical ground, rather than relying on formal path integrals alone.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Explaining Confinement</h3>
+                    <p>A proof of the mass gap is widely viewed as a key step toward mathematically explaining why quarks are permanently trapped inside protons and neutrons.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Geometry Meets Physics</h3>
+                    <p>Classical Yang–Mills theory already transformed 4-manifold geometry (Donaldson theory). The quantum version promises equally deep links.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Constructive QFT</h3>
+                    <p>Moving from discrete lattice grids to the continuous 4D limit without losing control of renormalization is one of the hardest open tasks in analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="status">
+            <h2>Status &amp; How AI Fits In</h2>
+            <div class="callout partial">
+                <div class="callout-title">Status on 21 December 2026: Only Half Claimed</div>
+                <p>
+                    OpenAI submitted a Lean proof in <strong>October 2026</strong>. A working group judged that it
+                    proves the <strong>existence</strong> half of the problem, and does <strong>not</strong> prove the
+                    <strong>mass gap</strong> (Δ &gt; 0).
+                </p>
+            </div>
+            <p class="lead-note">
+                Because the Millennium Prize explicitly requires both rigorous existence <em>and</em> proof of a positive
+                mass gap, the problem remains only half claimed and the prize stays open.
+            </p>
+        </section>
+
+        <section class="content-section" id="sources">
+            <h2>Research Papers &amp; Sources</h2>
+            <ul class="ref-list">
+                <li>
+                    <a href="https://doi.org/10.1103/PhysRev.96.191">Yang &amp; Mills (1954): Conservation of Isotopic Spin and Isotopic Gauge Invariance</a>
+                    <span class="ref-tag">Phys. Rev.</span>
+                    <span class="ref-note">Original paper generalizing electromagnetism to non-abelian gauge symmetries.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1103/PhysRevLett.30.1343">Gross &amp; Wilczek (1973): Ultraviolet Behavior of Non-Abelian Gauge Theories</a>
+                    <span class="ref-tag">PRL</span>
+                    <span class="ref-note">Discovered asymptotic freedom in Yang–Mills theories (shared 2004 Nobel Prize).</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1103/PhysRevLett.30.1346">Politzer (1973): Reliable Perturbative Results for Strong Interactions?</a>
+                    <span class="ref-tag">PRL</span>
+                    <span class="ref-note">Co-discovery of asymptotic freedom, explaining why quarks behave nearly freely at high energy.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1103/PhysRevD.10.2445">Wilson (1974): Confinement of Quarks</a>
+                    <span class="ref-tag">Phys. Rev. D</span>
+                    <span class="ref-note">Introduces lattice gauge theory, enabling numerical studies of confinement and the mass gap.</span>
+                </li>
+                <li>
+                    <a href="https://github.com/openai/math">OpenAI manuscripts and Lean files (GitHub)</a>
+                    <span class="ref-tag">Lean</span>
+                </li>
+                <li>
+                    <a href="https://www.claymath.org/millennium/yang-mills-the-mass-gap/">Clay Mathematics Institute: Yang–Mills and Mass Gap</a>
+                    <span class="ref-tag">Official</span>
+                </li>
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap">Wikipedia: Yang–Mills existence and mass gap</a>
+                    <span class="ref-tag">Overview</span>
+                </li>
+            </ul>
+        </section>
+
+        <nav class="pager" aria-label="Problem pagination">
+            <a href="birch-swinnerton-dyer.html">
+                <span class="pager-dir">← Previous problem</span>
+                <span class="pager-title">#4 Birch and Swinnerton-Dyer</span>
+            </a>
+            <a class="pager-next" href="p-vs-np.html">
+                <span class="pager-dir">Next problem →</span>
+                <span class="pager-title">#6 P vs NP</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="index.html">All seven problems</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan. Built with help from Claude &amp; Antigravity.</span>
+        </div>
+    </footer>
+</body>
+
+</html>

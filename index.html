@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Millennium Prize Problems: An Interactive Monograph</title>
+    <meta name="description"
+        content="Interactive, plain-English essays on all seven Clay Millennium Prize Problems, with formal mathematics, live simulations, chronologies, and status as of 21 December 2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html" aria-current="page">Index</a>
+                <a href="poincare.html">01 Poincaré</a>
+                <a href="riemann.html">02 Riemann</a>
+                <a href="navier-stokes.html">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html">04 BSD</a>
+                <a href="yang-mills.html">05 Yang–Mills</a>
+                <a href="p-vs-np.html">06 P vs NP</a>
+                <a href="hodge.html">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hub-spread reveal">
+            <div>
+                <p class="kicker">Clay Mathematics Institute · May 2000 – December 2026</p>
+                <h1 class="hub-title">
+                    Seven questions<br>
+                    that define <em>modern</em><br>
+                    mathematics
+                </h1>
+            </div>
+            <div class="hub-aside">
+                <p class="hub-lead">
+                    Announced in Paris with a $1,000,000 prize attached to each, these seven problems map the deepest
+                    unsettled ground across topology, primes, fluids, particle physics, and computation. Each essay pairs
+                    plain explanation with formal equations and interactive simulations.
+                </p>
+                <div class="hub-meta-line">
+                    <span>Edition <strong>21 December 2026</strong></span>
+                    <span>Awarded <strong>1 of 7 (declined)</strong></span>
+                    <span>Prize <strong>$1M each</strong></span>
+                </div>
+                <p class="field-hint">Click any open space on the field to send a pulse</p>
+            </div>
+        </section>
+
+        <div class="ledger-controls reveal">
+            <div class="tally-line" aria-label="Status tally">
+                <span><b>01</b>Solved</span>
+                <span><b>03</b>AI claimed</span>
+                <span><b>01</b>Half claimed</span>
+                <span><b>02</b>Open</span>
+                <span id="filterCount" style="color:var(--ink-subtle);">· 7 essays</span>
+            </div>
+            <div class="filter-tabs" role="group" aria-label="Filter problems by status">
+                <button class="filter-tab active" type="button" data-filter="all">All</button>
+                <button class="filter-tab" type="button" data-filter="solved">Solved</button>
+                <button class="filter-tab" type="button" data-filter="claimed">AI claimed</button>
+                <button class="filter-tab" type="button" data-filter="partial">Half claimed</button>
+                <button class="filter-tab" type="button" data-filter="open">Open</button>
+            </div>
+        </div>
+
+        <nav class="ledger" aria-label="Contents of all seven Millennium Prize Problems">
+            <a class="ledger-row reveal" href="poincare.html" data-status="solved">
+                <span class="ledger-index">01</span>
+                <div>
+                    <span class="ledger-title">Poincaré conjecture</span>
+                    <span class="ledger-question">Is a 3D shape with no un-shrinkable loops basically a sphere?</span>
+                </div>
+                <span class="ledger-eq">π₁(M) = 0 ⇒ M ≅ S³</span>
+                <div class="ledger-meta">
+                    <span class="status-label status-solved">Solved by Grigori Perelman (human), officially accepted</span>
+                    <span class="ledger-field">Topology · 1904</span>
+                    <span class="ledger-cta">Read essay →</span>
+                </div>
+            </a>
+
+            <a class="ledger-row reveal" href="riemann.html" data-status="claimed">
+                <span class="ledger-index">02</span>
+                <div>
+                    <span class="ledger-title">Riemann hypothesis</span>
+                    <span class="ledger-question">How regularly are primes spread?</span>
+                </div>
+                <span class="ledger-eq">ζ(s) = 0 ⇒ Re(s) = ½</span>
+                <div class="ledger-meta">
+                    <span class="status-label status-claimed">AI-assisted proof claimed</span>
+                    <span class="ledger-field">Number theory · 1859</span>
+                    <span class="ledger-cta">Read essay →</span>
+                </div>
+            </a>
+
+            <a class="ledger-row reveal" href="navier-stokes.html" data-status="claimed">
+                <span class="ledger-index">03</span>
+                <div>
+                    <span class="ledger-title">Navier–Stokes</span>
+                    <span class="ledger-question">Can smooth fluid flow &ldquo;blow up&rdquo;?</span>
+                </div>
+                <span class="ledger-eq">∂u/∂t + (u·∇)u = −∇p + ν∇²u + f</span>
+                <div class="ledger-meta">
+                    <span class="status-label status-claimed">AI solution claimed</span>
+                    <span class="ledger-field">Fluid mechanics · 1822</span>
+                    <span class="ledger-cta">Read essay →</span>
+                </div>
+            </a>
+
+            <a class="ledger-row reveal" href="birch-swinnerton-dyer.html" data-status="claimed">
+                <span class="ledger-index">04</span>
+                <div>
+                    <span class="ledger-title">Birch and Swinnerton-Dyer</span>
+                    <span class="ledger-question">When does a curve have infinitely many fraction solutions?</span>
+                </div>
+                <span class="ledger-eq">rank E(ℚ) = ord<sub>s=1</sub> L(E, s)</span>
+                <div class="ledger-meta">
+                    <span class="status-label status-claimed">AI proof claimed</span>
+                    <span class="ledger-field">Arithmetic geometry · 1960s</span>
+                    <span class="ledger-cta">Read essay →</span>
+                </div>
+            </a>
+
+            <a class="ledger-row reveal" href="yang-mills.html" data-status="partial">
+                <span class="ledger-index">05</span>
+                <div>
+                    <span class="ledger-title">Yang–Mills and mass gap</span>
+                    <span class="ledger-question">Does particle theory hold up, with a minimum mass?</span>
+                </div>
+                <span class="ledger-eq">mass gap Δ &gt; 0</span>
+                <div class="ledger-meta">
+                    <span class="status-label status-partial">Only half claimed</span>
+                    <span class="ledger-field">Mathematical physics · 1954</span>
+                    <span class="ledger-cta">Read essay →</span>
+                </div>
+            </a>
+
+            <a class="ledger-row reveal" href="p-vs-np.html" data-status="open">
+                <span class="ledger-index">06</span>
+                <div>
+                    <span class="ledger-title">P vs NP</span>
+                    <span class="ledger-question">If checking is quick, is solving quick too?</span>
+                </div>
+                <span class="ledger-eq">P ?= NP</span>
+                <div class="ledger-meta">
+                    <span class="status-label status-open">Open</span>
+                    <span class="ledger-field">Complexity theory · 1971</span>
+                    <span class="ledger-cta">Read essay →</span>
+                </div>
+            </a>
+
+            <a class="ledger-row reveal" href="hodge.html" data-status="open">
+                <span class="ledger-index">07</span>
+                <div>
+                    <span class="ledger-title">Hodge conjecture</span>
+                    <span class="ledger-question">Can certain holes in shapes be built from equation-defined pieces?</span>
+                </div>
+                <span class="ledger-eq">Hdg²ᵏ(X) = H²ᵏ(X, ℚ) ∩ Hᵏ,ᵏ(X)</span>
+                <div class="ledger-meta">
+                    <span class="status-label status-open">Open</span>
+                    <span class="ledger-field">Algebraic geometry · 1950</span>
+                    <span class="ledger-cta">Read essay →</span>
+                </div>
+            </a>
+        </nav>
+
+        <section class="coda-spread reveal" aria-labelledby="verification-title">
+            <h2 class="editorial-h2" id="verification-title">
+                A note on <em>proof</em><br>
+                and verification
+            </h2>
+            <div class="coda-body">
+                <p>
+                    Modeled on David Hilbert&rsquo;s 1900 list of twenty-three problems, the Clay Mathematics Institute
+                    requires more than an announcement: a solution must appear in a qualifying venue and withstand at
+                    least two years of scrutiny by the mathematical community.
+                </p>
+                <p>
+                    That standard matters more than ever in 2026. Several claims now arrive alongside millions of lines
+                    of Lean, verifying logical deduction by machine while leaving human mathematicians to audit a
+                    subtler question: whether the formalized statement is faithful to the original conjecture.
+                </p>
+                <div class="coda-notes">
+                    <div>
+                        <div class="coda-note-label">Human precedent</div>
+                        <p>Only Grigori Perelman&rsquo;s proof of the Poincaré conjecture (2002–2003) has cleared full multi-year peer review and official acceptance.</p>
+                    </div>
+                    <div>
+                        <div class="coda-note-label">Claimed vs. settled</div>
+                        <p>Machine verification confirms internal logic; understanding, shortening, and confirming exact problem equivalence remains human work.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="poincare.html">01 Poincaré</a></li>
+                <li><a href="riemann.html">02 Riemann</a></li>
+                <li><a href="navier-stokes.html">03 Navier–Stokes</a></li>
+                <li><a href="birch-swinnerton-dyer.html">04 BSD</a></li>
+                <li><a href="yang-mills.html">05 Yang–Mills</a></li>
+                <li><a href="p-vs-np.html">06 P vs NP</a></li>
+                <li><a href="hodge.html">07 Hodge</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan · Built with help from Claude &amp; Antigravity · 21 December 2026</span>
+        </div>
+    </footer>
+</body>
+
+</html>

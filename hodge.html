@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Hodge Conjecture · Millennium Prize Problem #7</title>
+    <meta name="description"
+        content="Interactive guide to the Hodge conjecture: plain-English intuition, 3D torus homology cycles simulator, cohomology equations, history, status, and sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+    <script src="problems.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html">Index</a>
+                <a href="poincare.html">01 Poincaré</a>
+                <a href="riemann.html">02 Riemann</a>
+                <a href="navier-stokes.html">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html">04 BSD</a>
+                <a href="yang-mills.html">05 Yang–Mills</a>
+                <a href="p-vs-np.html">06 P vs NP</a>
+                <a href="hodge.html" aria-current="page">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="article-page">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">All 7 Problems</a>
+            <span>/</span>
+            <span>#7 Hodge Conjecture</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-eyebrow">
+                <span>Problem #07</span>
+                <span>•</span>
+                <span class="badge badge-open">Open</span>
+            </div>
+            <h1>The Hodge Conjecture</h1>
+            <p class="hero-lead">Can certain holes in shapes be built from equation-defined pieces?</p>
+            <div class="facts-grid">
+                <div class="fact">
+                    <div class="fact-label">Proposed</div>
+                    <div class="fact-value">1950 (W. V. D. Hodge)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Field</div>
+                    <div class="fact-value">Algebraic Geometry</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Known cases</div>
+                    <div class="fact-value">Complex dim ≤ 3, special classes</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Prize status</div>
+                    <div class="fact-value">Completely open</div>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">H<sup>k,k</sup></div>
+        </section>
+
+        <nav class="toc-bar" aria-label="On this page">
+            <a href="#intuition">Basic understanding</a>
+            <a href="#interactive">Interactive lab</a>
+            <a href="#maths">The maths</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#impact">Why it matters</a>
+            <a href="#status">Status &amp; AI</a>
+            <a href="#sources">Read more</a>
+        </nav>
+
+        <section class="content-section" id="intuition">
+            <h2>Basic Understanding</h2>
+            <p>
+                Many beautiful shapes in modern mathematics are carved out by polynomial equations, like circles
+                (<em>x² + y² = 1</em>), spheres, and higher-dimensional cousins over the complex numbers called
+                <strong>smooth projective algebraic varieties</strong>.
+            </p>
+            <p>
+                To understand a complicated high-dimensional shape, topologists inventory its &ldquo;holes&rdquo; in
+                every dimension using a bookkeeping tool called
+                <a href="https://en.wikipedia.org/wiki/Cohomology"><strong>cohomology</strong></a>. Some holes can be
+                captured cleanly by slicing the shape with smaller polynomial equations (called <strong>algebraic
+                cycles</strong>).
+            </p>
+            <div class="callout analogy">
+                <div class="callout-title">Lego Bricks Made of Equations</div>
+                <p>
+                    Imagine a complex 3D sculpture whose interior has hollow tunnels. The Hodge conjecture asks: for a
+                    special, nicely symmetrical class of holes (<em>Hodge classes</em>), can <strong>every single
+                    one</strong> be built as a rational combination of simple pieces defined by polynomial equations,
+                    or are there mysterious &ldquo;phantom&rdquo; topological holes that equations can never carve out?
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="interactive">
+            <h2>Play With It: Independent Cycles on a Torus</h2>
+            <p class="lead-note">
+                In complex dimension 1, an elliptic curve looks topologically like a doughnut (torus). Here are two
+                independent loops representing distinct topological hole classes. Drag the canvas or toggle each cycle
+                to inspect how they sit on the surface.
+            </p>
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">Torus Cycle Explorer</span>
+                    <span class="lab-hint">Drag to rotate • Toggle either cycle</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="c_hodge" width="680" height="310"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="hodgeLeft">Turn left</button>
+                    <button class="btn" type="button" id="hodgeRight">Turn right</button>
+                    <button class="btn btn-primary" type="button" id="hodgeCycle1">Toggle ochre cycle</button>
+                    <button class="btn btn-primary" type="button" id="hodgeCycle2">Toggle vermilion cycle</button>
+                </div>
+                <output class="lab-output" id="t_hodge"></output>
+            </div>
+        </section>
+
+        <section class="content-section" id="maths">
+            <h2>The Maths</h2>
+            <p>
+                On a smooth complex projective variety <em>X</em>, Hodge theory splits complex cohomology into pieces
+                <em>Hᵖ,ᵠ(X)</em>. A <strong>Hodge class</strong> of degree <em>2k</em> lives in the intersection of
+                rational cohomology and the middle piece <em>Hᵏ,ᵏ(X)</em>:
+            </p>
+            <div class="math-block">Hdg²ᵏ(X) = H²ᵏ(X, ℚ) ∩ Hᵏ,ᵏ(X)</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                Take two lists of &ldquo;holes&rdquo; in our equation-defined shape <em>X</em>:
+                holes measured with fractions (<em>H²ᵏ(X, ℚ)</em>) and holes that line up symmetrically with complex
+                coordinates (<em>Hᵏ,ᵏ(X)</em>). Their overlap (<code>∩</code>) is the set of Hodge classes. The
+                conjecture claims every single one can be rebuilt by combining smaller polynomial-equation pieces.
+            </div>
+            <p class="math-caption">
+                <strong>Formal claim:</strong> Every class in <em>Hdg²ᵏ(X)</em> is a rational linear combination of
+                cohomology classes of algebraic subvarieties (algebraic cycles) of complex codimension <em>k</em>
+                inside <em>X</em>.
+            </p>
+            <div class="glossary">
+                <div class="glossary-item"><span class="sym">X</span>A non-singular complex projective algebraic variety.</div>
+                <div class="glossary-item"><span class="sym">H²ᵏ(X, ℚ)</span>Cohomology classes with rational coefficients, capturing topological holes.</div>
+                <div class="glossary-item"><span class="sym">Hᵏ,ᵏ(X)</span>Analytic piece built from differential forms with <em>k</em> holomorphic and <em>k</em> antiholomorphic parts.</div>
+                <div class="glossary-item"><span class="sym">Cycles</span>Subshapes inside <em>X</em> cut out directly by polynomial equations.</div>
+            </div>
+            <div class="math-example">
+                <p class="math-example-label">Tiny concrete analogy: slicing a sphere with a plane</p>
+                <p>
+                    Take the sphere <code>x² + y² + z² = 1</code>. Slice it with the simple equation <code>z = 0</code>
+                    and you get the equator, an &ldquo;algebraic cycle&rdquo; carved cleanly by a polynomial. You can
+                    also build the same shape using <code>½</code> of one equator plus <code>½</code> of another.
+                    For high-dimensional complex shapes, the Hodge conjecture asks whether every balanced hole can be
+                    built out of such polynomial slices when fractions are allowed.
+                </p>
+            </div>
+            <h3>A Crucial Warning: Fractions Matter!</h3>
+            <p>
+                Hodge originally conjectured this for <em>integer</em> coefficients (ℤ), but Atiyah and Hirzebruch
+                found counterexamples in 1962! That is why the Millennium statement carefully requires
+                <strong>rational</strong> coefficients (ℚ), allowing you to glue fractional multiples of algebraic
+                subvarieties together.
+            </p>
+        </section>
+
+        <section class="content-section" id="timeline">
+            <h2>History &amp; Milestones</h2>
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-year">1930s</div>
+                    <div class="timeline-text"><strong>Hodge theory born:</strong> W. V. D. Hodge develops harmonic forms on Kähler manifolds, splitting cohomology into <em>Hᵖ,ᵠ</em> pieces.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1939–1950</div>
+                    <div class="timeline-text"><strong>Lefschetz (1,1) &amp; conjecture:</strong> The <em>k = 1</em> case follows from the Lefschetz (1,1) theorem; Hodge states the general conjecture at the 1950 ICM.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1962</div>
+                    <div class="timeline-text"><strong>Integral version disproved:</strong> Atiyah and Hirzebruch show torsion classes break the integer version, refining the conjecture to ℚ.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1979–2000s</div>
+                    <div class="timeline-text"><strong>Hard-won special cases:</strong> Verified for many abelian varieties, Fermat hypersurfaces, and low dimensions (dim<sub>ℂ</sub>(X) ≤ 3), while the general case stays elusive.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">Oct 2026</div>
+                    <div class="timeline-text"><strong>Partial AI results:</strong> AI produces partial results for special families; the general Hodge conjecture remains open.</div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section" id="impact">
+            <h2>Why It Matters</h2>
+            <div class="cards-2">
+                <div class="mini-card">
+                    <h3>Grand Unification of Geometry</h3>
+                    <p>Hodge sits at the crossroads of three languages: topology (holes), complex analysis (forms), and algebra (polynomials).</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Motives &amp; Cohomology</h3>
+                    <p>Along with the Tate conjecture over finite fields, Hodge is a cornerstone of Grothendieck&rsquo;s dream of universal &ldquo;motives&rdquo; underlying all algebraic varieties.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>String Theory &amp; Physics</h3>
+                    <p>The geometry of hidden extra dimensions (Calabi–Yau manifolds) depends heavily on Hodge numbers and algebraic cycles.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Constructing Missing Shapes</h3>
+                    <p>Mathematicians can easily verify a Hodge class exists, yet lack any general mechanism to actually conjure up a polynomial equation that realizes it.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="status">
+            <h2>Status &amp; How AI Fits In</h2>
+            <div class="callout open">
+                <div class="callout-title">Status on 21 December 2026: Open</div>
+                <p>
+                    AI has produced <strong>partial results for special families</strong> (October 2026), but the
+                    <strong>general Hodge conjecture remains open</strong>.
+                </p>
+            </div>
+            <p class="lead-note">
+                Of all seven Millennium problems, Hodge is perhaps the most abstract, requiring a genuinely new bridge
+                from differential-topological invariants back to concrete polynomial equations.
+            </p>
+        </section>
+
+        <section class="content-section" id="sources">
+            <h2>Research Papers &amp; Sources</h2>
+            <ul class="ref-list">
+                <li>
+                    <a href="https://www.claymath.org/wp-content/uploads/2022/04/hodge.pdf">Deligne (2000): Official Clay Problem Description (PDF)</a>
+                    <span class="ref-tag">Official PDF</span>
+                    <span class="ref-note">Rigorous formulation of the rational Hodge conjecture and its role in algebraic geometry.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1016/0040-9383(62)90094-0">Atiyah &amp; Hirzebruch (1962): Analytic cycles on complex manifolds</a>
+                    <span class="ref-tag">Topology</span>
+                    <span class="ref-note">Uses topological K-theory to disprove the integral version, explaining why rational coefficients are essential.</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/abs/math/0112247">Voisin (2001): A counterexample to the Hodge conjecture for Kähler varieties</a>
+                    <span class="ref-tag">arXiv</span>
+                    <span class="ref-note">Demonstrates why the conjecture must restrict to projective algebraic varieties rather than general Kähler spaces.</span>
+                </li>
+                <li>
+                    <a href="https://github.com/openai/math">OpenAI manuscripts and Lean files (GitHub)</a>
+                    <span class="ref-tag">Lean</span>
+                </li>
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/Hodge_conjecture">Wikipedia: Hodge conjecture</a>
+                    <span class="ref-tag">Overview</span>
+                </li>
+            </ul>
+        </section>
+
+        <nav class="pager" aria-label="Problem pagination">
+            <a href="p-vs-np.html">
+                <span class="pager-dir">← Previous problem</span>
+                <span class="pager-title">#6 P vs NP</span>
+            </a>
+            <a class="pager-next" href="index.html">
+                <span class="pager-dir">Back to start →</span>
+                <span class="pager-title">All Seven Problems</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="index.html">All seven problems</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan. Built with help from Claude &amp; Antigravity.</span>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Poincaré Conjecture · Millennium Prize Problem #1</title>
+    <meta name="description"
+        content="Interactive guide to the Poincaré conjecture: plain-English explanation, Ricci flow with surgery, loop-shrinking simulation, history, and sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+    <script src="problems.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html">Index</a>
+                <a href="poincare.html" aria-current="page">01 Poincaré</a>
+                <a href="riemann.html">02 Riemann</a>
+                <a href="navier-stokes.html">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html">04 BSD</a>
+                <a href="yang-mills.html">05 Yang–Mills</a>
+                <a href="p-vs-np.html">06 P vs NP</a>
+                <a href="hodge.html">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="article-page">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">All 7 Problems</a>
+            <span>/</span>
+            <span>#1 Poincaré Conjecture</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-eyebrow">
+                <span>Problem #01</span>
+                <span>•</span>
+                <span class="badge badge-solved">Solved by Grigori Perelman (human), officially accepted</span>
+            </div>
+            <h1>Poincaré Conjecture</h1>
+            <p class="hero-lead">Is a 3D shape with no un-shrinkable loops basically a sphere?</p>
+            <div class="facts-grid">
+                <div class="fact">
+                    <div class="fact-label">Proposed</div>
+                    <div class="fact-value">1904 (Henri Poincaré)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Field</div>
+                    <div class="fact-value">3D Topology &amp; Geometry</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Solved by</div>
+                    <div class="fact-value">Grigori Perelman (2002–03)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Prize status</div>
+                    <div class="fact-value">Awarded 2010 (declined)</div>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">S³</div>
+        </section>
+
+        <nav class="toc-bar" aria-label="On this page">
+            <a href="#intuition">Basic understanding</a>
+            <a href="#interactive">Interactive lab</a>
+            <a href="#maths">The maths</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#impact">Why it matters</a>
+            <a href="#status">Status &amp; AI</a>
+            <a href="#sources">Read more</a>
+        </nav>
+
+        <section class="content-section" id="intuition">
+            <h2>Basic Understanding</h2>
+            <p>
+                Imagine stretching a rubber band around a ball (a 2-sphere). No matter where you lay it, you can slide
+                that band smoothly across the surface until it shrinks down to a single point, without breaking the
+                band or cutting the ball. Mathematicians call a space with this property <strong>simply connected</strong>.
+            </p>
+            <p>
+                Now try the same trick on a doughnut (a torus). If the rubber band loops around the hole, it gets
+                trapped: you can slide it around, but you can never shrink it to a point without tearing the band or
+                the doughnut.
+            </p>
+            <div class="callout analogy">
+                <div class="callout-title">The 3D Leap</div>
+                <p>
+                    In 2 dimensions, the sphere is the only closed, simply connected surface. Henri Poincaré asked the
+                    same question one dimension up: if a finite, boundaryless 3D space (a closed
+                    <a href="https://en.wikipedia.org/wiki/Manifold">3-manifold</a>) has no un-shrinkable loops, must it
+                    be a <strong>3-sphere</strong>, the 3D surface of a 4D ball? Surprisingly, the 5D+ cases were
+                    solved in the 1960s and 4D in 1982, leaving 3D as the hardest holdout for nearly a century.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="interactive">
+            <h2>Play With It: Shrinkable vs. Trapped Loops</h2>
+            <p class="lead-note">
+                Use the slider or buttons to contract the vermilion loop. Switch between the sphere and the torus to see the
+                difference between trivial and non-trivial loops (a 2D analogy for 3-manifolds).
+            </p>
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">Loop Contraction Simulator</span>
+                    <span class="lab-hint">Compare sphere (π₁ = 0) vs. torus (π₁ = ℤ²)</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="c_poincare" width="680" height="310"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="poincareGrow">Grow loop</button>
+                    <button class="btn btn-primary" type="button" id="poincareShrink">Shrink loop</button>
+                    <label class="slider-wrap">
+                        <span>Shrink</span>
+                        <input type="range" id="poincareSlider" min="0" max="100" value="20">
+                    </label>
+                    <button class="btn" type="button" id="poincareToggle">Switch to torus (doughnut)</button>
+                </div>
+                <output class="lab-output" id="t_poincare"></output>
+            </div>
+        </section>
+
+        <section class="content-section" id="maths">
+            <h2>The Maths</h2>
+            <p>
+                Formally, every closed, simply connected 3-manifold is homeomorphic to the 3-sphere:
+            </p>
+            <div class="math-block">π₁(M) = 0  ⇒  M ≅ S³</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                If every closed loop inside a finite, boundaryless 3D space <em>M</em> can be shrunk smoothly to a point
+                (written <em>π₁(M) = 0</em>), then <em>M</em> must have the exact same overall shape as a 3-sphere (<em>S³</em>).
+            </div>
+            <div class="glossary">
+                <div class="glossary-item"><span class="sym">M</span>A compact, connected 3-manifold without boundary.</div>
+                <div class="glossary-item"><span class="sym">π₁(M)</span>The fundamental group recording all loops up to continuous deformation.</div>
+                <div class="glossary-item"><span class="sym">≅</span>Homeomorphic: topologically equivalent (can be smoothly deformed into one another).</div>
+                <div class="glossary-item"><span class="sym">S³</span>The 3-sphere: { (w, x, y, z) ∈ ℝ⁴ : w² + x² + y² + z² = 1 }.</div>
+            </div>
+
+            <h3>How Perelman Proved It: Ricci Flow with Surgery</h3>
+            <p>
+                Building on Richard Hamilton&rsquo;s 1982 program, Grigori Perelman evolved the geometry of any 3D shape
+                according to the <strong>Ricci flow</strong> equation, a geometric cousin of the heat equation that
+                irons out wrinkles in curvature:
+            </p>
+            <div class="math-block">∂g / ∂t = −2 Ric(g)</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                The left side is how fast the ruler (distance rule <em>g</em>) on the shape changes over time.
+                The right side pushes highly curved bumps inward and lets dips relax outward, just like heat flowing
+                from hot spots to cool spots until temperature is even.
+            </div>
+            <p class="math-caption">
+                When thin &ldquo;necks&rdquo; threaten to pinch off into singularities, Perelman proved you can perform
+                careful topological <strong>surgery</strong>: snipping out the neck, capping both ends smoothly, and
+                restarting the flow. For simply connected 3-manifolds, every piece eventually extinguishes into a round
+                3-sphere.
+            </p>
+            <div class="math-example">
+                <p class="math-example-label">Tiny concrete analogy: 2D lumpy potato</p>
+                <p>
+                    Start with a bumpy hollow rubber balloon (a 2-sphere). Under Ricci flow, every sharp bump flattens
+                    faster than the gentle sides, and the whole surface drifts smoothly toward a perfectly round ball.
+                    The real headache in 3D is a dumbbell shape whose thin handle pinches to zero width; surgery cuts
+                    that handle cleanly before it breaks, leaving two harmless round balls.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="timeline">
+            <h2>History &amp; Milestones</h2>
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-year">1904</div>
+                    <div class="timeline-text"><strong>Poincaré poses the conjecture</strong> after discovering his homology sphere, proving homology alone isn&rsquo;t enough to recognize <em>S³</em>.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1961–1966</div>
+                    <div class="timeline-text"><strong>Higher dimensions solved:</strong> Stephen Smale proves the generalized conjecture for <em>n</em> ≥ 5 (winning the 1966 Fields Medal); John Stallings and Christopher Zeeman handle other cases.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1982</div>
+                    <div class="timeline-text"><strong>Dimension 4 &amp; Ricci flow:</strong> Michael Freedman solves the topological 4D case (1986 Fields Medal), while Richard Hamilton introduces Ricci flow for 3-manifolds.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">2002–2003</div>
+                    <div class="timeline-text"><strong>Perelman&rsquo;s breakthrough:</strong> Grigori Perelman posts three terse preprints on arXiv resolving both Poincaré and Thurston&rsquo;s broader Geometrization Conjecture.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">2006–2010</div>
+                    <div class="timeline-text"><strong>Official recognition:</strong> Independent teams verify every detail. Perelman declines both the Fields Medal (2006) and the Clay Millennium Prize (2010).</div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section" id="impact">
+            <h2>Why It Matters</h2>
+            <div class="cards-2">
+                <div class="mini-card">
+                    <h3>Complete 3D Atlas</h3>
+                    <p>Perelman actually proved Thurston&rsquo;s full Geometrization Conjecture, giving mathematicians a complete classification of every possible compact 3-dimensional shape.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Geometric Analysis</h3>
+                    <p>The entropy functionals and surgery techniques pioneered for Ricci flow sparked major advances across differential geometry, minimal surfaces, and general relativity.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Possible Shapes of Space</h3>
+                    <p>Because our physical universe has three spatial dimensions, Poincaré and Geometrization classify all possible global topologies a finite universe could take.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Gold Standard of Proof</h3>
+                    <p>Three independent expert teams spent years writing hundreds of pages of exposition to verify Perelman&rsquo;s concise preprints before the Clay prize was awarded.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="status">
+            <h2>Status &amp; How AI Fits In</h2>
+            <div class="callout solved">
+                <div class="callout-title">Status on 21 December 2026: Solved (Human)</div>
+                <p>
+                    <strong>Officially accepted and solved by Grigori Perelman.</strong> AI played no part in the proof.
+                    It remains the only Millennium Prize Problem to have cleared full multi-year peer review and
+                    official acceptance by the Clay Mathematics Institute.
+                </p>
+            </div>
+            <p class="lead-note">
+                Perelman posted his three papers directly to arXiv without submitting to a traditional journal, yet the
+                mathematical community verified them so thoroughly that the Clay Institute waived its usual journal rule
+                and offered him the $1 million prize in 2010, which he famously declined, stating his contribution
+                was no greater than Hamilton&rsquo;s.
+            </p>
+        </section>
+
+        <section class="content-section" id="sources">
+            <h2>Research Papers &amp; Sources</h2>
+            <ul class="ref-list">
+                <li>
+                    <a href="https://doi.org/10.4310/jdg/1214436922">Hamilton (1982): Three-manifolds with positive Ricci curvature</a>
+                    <span class="ref-tag">J. Diff. Geom.</span>
+                    <span class="ref-note">Introduces the Ricci flow equation and proves positively curved 3-manifolds smooth into spherical space forms.</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/abs/math/0211159">Perelman (2002): The entropy formula for the Ricci flow and its geometric applications</a>
+                    <span class="ref-tag">arXiv</span>
+                    <span class="ref-note">First of Perelman&rsquo;s three preprints; prevents local collapse of the evolving geometry.</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/abs/math/0303109">Perelman (2003): Ricci flow with surgery on three-manifolds</a>
+                    <span class="ref-tag">arXiv</span>
+                    <span class="ref-note">Shows how to cut and cap pinching necks cleanly so the flow continues past singularities.</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/abs/math/0307245">Perelman (2003): Finite extinction time for the solutions to the Ricci flow</a>
+                    <span class="ref-tag">arXiv</span>
+                    <span class="ref-note">Completes the Poincaré shortcut by proving simply connected pieces vanish into round 3-spheres in finite time.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.2140/gt.2008.12.2587">Kleiner &amp; Lott (2008): Notes on Perelman&rsquo;s papers</a>
+                    <span class="ref-tag">Geom. Topol.</span>
+                    <span class="ref-note">Detailed, peer-reviewed verification filling in every step of Perelman&rsquo;s concise preprints (arXiv:math/0605667).</span>
+                </li>
+                <li>
+                    <a href="https://www.claymath.org/millennium/poincare-conjecture/">Clay Mathematics Institute: Poincaré Conjecture</a>
+                    <span class="ref-tag">Official</span>
+                </li>
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture">Wikipedia: Poincaré conjecture</a>
+                    <span class="ref-tag">Overview</span>
+                </li>
+            </ul>
+        </section>
+
+        <nav class="pager" aria-label="Problem pagination">
+            <a href="index.html">
+                <span class="pager-dir">← Back</span>
+                <span class="pager-title">All Seven Problems</span>
+            </a>
+            <a class="pager-next" href="riemann.html">
+                <span class="pager-dir">Next problem →</span>
+                <span class="pager-title">#2 Riemann Hypothesis</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="index.html">All seven problems</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan. Built with help from Claude &amp; Antigravity.</span>
+        </div>
+    </footer>
+</body>
+
+</html>

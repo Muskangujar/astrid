@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Riemann Hypothesis · Millennium Prize Problem #2</title>
+    <meta name="description"
+        content="Deep-dive on the Riemann hypothesis: plain-English explanation, interactive 1D/2D/3D/4D zeta visualizations, formal equations, AI-assisted proof status, and research papers.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html">Index</a>
+                <a href="poincare.html">01 Poincaré</a>
+                <a href="riemann.html" aria-current="page">02 Riemann</a>
+                <a href="navier-stokes.html">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html">04 BSD</a>
+                <a href="yang-mills.html">05 Yang–Mills</a>
+                <a href="p-vs-np.html">06 P vs NP</a>
+                <a href="hodge.html">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="article-page">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">All 7 Problems</a>
+            <span>/</span>
+            <span>#2 Riemann Hypothesis</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-eyebrow">
+                <span>Problem #02</span>
+                <span>•</span>
+                <span class="badge badge-claimed">AI-assisted proof claimed</span>
+            </div>
+            <h1>The Riemann Hypothesis</h1>
+            <p class="hero-lead">How regularly are primes spread?</p>
+            <div class="facts-grid">
+                <div class="fact">
+                    <div class="fact-label">Proposed</div>
+                    <div class="fact-value">1859 (Bernhard Riemann)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Field</div>
+                    <div class="fact-value">Analytic Number Theory</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Verified zeros</div>
+                    <div class="fact-value">&gt; 10 trillion numerically</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Prize status</div>
+                    <div class="fact-value">Not awarded (claimed)</div>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">ζ</div>
+        </section>
+
+        <nav class="toc-bar" aria-label="On this page">
+            <a href="#intuition">Basic understanding</a>
+            <a href="#interactive">1D–4D labs</a>
+            <a href="#maths">The maths</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#impact">Why it matters</a>
+            <a href="#status">AI approach &amp; status</a>
+            <a href="#sources">Research papers</a>
+        </nav>
+
+        <section class="content-section" id="intuition">
+            <h2>Basic Understanding</h2>
+            <p>
+                <a href="https://en.wikipedia.org/wiki/Prime_number">Primes</a> look random up close, yet smooth out from
+                a distance. In 1859 Bernhard Riemann discovered that every twist and wiggle in how primes are distributed
+                is encoded in the <a href="https://en.wikipedia.org/wiki/Zero_of_a_function">zeros</a> of one
+                <a href="https://en.wikipedia.org/wiki/Riemann_zeta_function">function</a>, ζ(s) = 1 + 1/2ˢ + 1/3ˢ + …,
+                <a href="https://en.wikipedia.org/wiki/Analytic_continuation">analytically continued</a> across the
+                <a href="https://en.wikipedia.org/wiki/Complex_number">complex numbers</a>.
+            </p>
+            <div class="callout analogy">
+                <div class="callout-title">The Music of the Primes</div>
+                <p>
+                    Think of the primes as a song and each non-trivial zero as one note (harmonic) inside it. The
+                    Riemann hypothesis predicts that <strong>every non-trivial zero has real part exactly ½</strong>,
+                    meaning no single note is ever louder than it should be, keeping the primes as evenly balanced as
+                    mathematics allows.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="interactive">
+            <h2>Four Interactive Dimensions of ζ(s)</h2>
+
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">1D: Counting the Primes</span>
+                    <span class="lab-hint">Compare actual primes π(n) to smooth estimate n / ln n</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="one" width="680" height="210"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="less">Fewer numbers</button>
+                    <button class="btn btn-primary" type="button" id="more">More numbers</button>
+                    <label class="slider-wrap">
+                        <span>Limit</span>
+                        <input type="range" id="oneSlider" min="10" max="200" value="100">
+                    </label>
+                </div>
+                <output class="lab-output" id="o1"></output>
+            </div>
+
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">2D: The Complex Plane (Domain Colouring)</span>
+                    <span class="lab-hint">Click anywhere to sample ζ(s), or step through the first zeros</span>
+                </div>
+                <div class="canvas-frame narrow">
+                    <canvas id="two" width="340" height="400"></canvas>
+                </div>
+                <p class="lead-note" style="text-align:center;margin-top:8px;">
+                    Colour shows the phase/direction of ζ(s); darkness shows how near zero it is. Zeros sit where all colours meet.
+                </p>
+                <div class="controls-bar" style="justify-content:center;">
+                    <button class="btn btn-primary" type="button" id="zero">Show next zero</button>
+                </div>
+                <output class="lab-output" id="o2"></output>
+            </div>
+
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">3D: The Magnitude Landscape |ζ(σ + it)|</span>
+                    <span class="lab-hint">Height is |ζ(s)|, so zeros are deep pits along the vermilion σ = ½ line</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="three" width="680" height="400"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="left">Turn left</button>
+                    <button class="btn" type="button" id="right">Turn right</button>
+                </div>
+            </div>
+
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">4D: Input &amp; Output Together along σ = ½</span>
+                    <span class="lab-hint">Press Play or scrub t; every pass through (0, 0) is a zero</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="four" width="680" height="390"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn btn-primary" type="button" id="play">Play</button>
+                    <label class="slider-wrap">
+                        <span>t</span>
+                        <input type="range" id="fourSlider" min="0.5" max="40" step="0.1" value="15">
+                    </label>
+                </div>
+                <output class="lab-output" id="o4"></output>
+            </div>
+        </section>
+
+        <section class="content-section" id="maths">
+            <h2>The Maths</h2>
+            <p>Here <em>s = σ + it</em> is a complex number (think of <em>σ</em> as east-west position and <em>t</em> as north-south height on a map). For <em>σ &gt; 1</em>, the defining Dirichlet series converges:</p>
+            <div class="math-block">ζ(s) = Σ<sub>n≥1</sub> n<sup>−s</sup></div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                Add up <code>1/1ˢ + 1/2ˢ + 1/3ˢ + 1/4ˢ + …</code> forever. For <em>s = 2</em>, that equals
+                <code>1 + 1/4 + 1/9 + 1/16 + … = π²/6 ≈ 1.645</code>. When <em>s</em> has real part ≤ 1, the sum
+                diverges, so mathematicians smoothly extend (analytically continue) the same curve onto the whole plane.
+            </div>
+
+            <p>The <a href="https://en.wikipedia.org/wiki/Euler_product">Euler product</a> links every integer sum directly to primes <em>p</em>:</p>
+            <div class="math-block">ζ(s) = Π<sub>p</sub> (1 − p<sup>−s</sup>)<sup>−1</sup></div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                Multiply together one term for each prime (<code>2, 3, 5, 7, …</code>). Because every whole number
+                factors uniquely into primes, expanding that infinite product magically reproduces the exact same sum
+                over all integers above.
+            </div>
+
+            <p>The <a href="https://en.wikipedia.org/wiki/Functional_equation">functional equation</a> mirrors <em>s</em> with <em>1 − s</em>, making the critical line <em>σ = ½</em> the axis of symmetry:</p>
+            <div class="math-block">ζ(s) = 2<sup>s</sup> π<sup>s−1</sup> sin(πs/2) Γ(1−s) ζ(1−s)</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                If you know the value of <em>ζ</em> on the right side of the line <em>σ = ½</em>, this formula hands
+                you its mirror value on the left side. That is why non-trivial zeros must come in symmetric pairs
+                unless they sit right on the mirror line <em>σ = ½</em> itself.
+            </div>
+
+            <p>The <a href="https://en.wikipedia.org/wiki/Explicit_formulae_for_L-functions">explicit formula</a> reconstructs prime powers using the non-trivial zeros ρ (where ψ(x) sums ln <em>p</em> over prime powers up to <em>x</em>):</p>
+            <div class="math-block">ψ(x) = x − Σ<sub>ρ</sub> x<sup>ρ</sup>/ρ − ln 2π − ½ ln(1 − x<sup>−2</sup>)</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                The term <em>x</em> is the smooth average trend for primes. Every zero <em>ρ = σ + it</em> adds a
+                ripple of size <em>x<sup>σ</sup></em> and pitch <em>t</em>. If all zeros have <em>σ = ½</em>, no
+                single ripple grows larger than <em>√x</em>.
+            </div>
+
+            <p>If every ρ has real part ½, each wave has amplitude about √x, yielding <a href="https://en.wikipedia.org/wiki/Prime-counting_function">Schoenfeld&rsquo;s bound</a> for all <em>x ≥ 2657</em>:</p>
+            <div class="math-block">|π(x) − li(x)| &lt; √x ln x / 8π</div>
+            <div class="math-example">
+                <p class="math-example-label">Tiny concrete check: how close is li(x)?</p>
+                <p>
+                    At <em>x = 1,000,000</em>, the smooth guess <em>li(x)</em> predicts about <code>78,628</code> primes,
+                    and the true count <em>π(x)</em> is <code>78,498</code> (off by just <code>130</code>). Schoenfeld&rsquo;s
+                    bound under RH guarantees the gap at one million can never exceed <code>550</code>.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="timeline">
+            <h2>History &amp; Milestones</h2>
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-year">1859</div>
+                    <div class="timeline-text"><strong>Riemann&rsquo;s eight-page paper</strong> connects prime counting to complex zeros of ζ(s) and remarks that &ldquo;it is very probable&rdquo; all non-trivial zeros lie on Re(s) = ½.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1896</div>
+                    <div class="timeline-text"><strong>Prime Number Theorem proved:</strong> Hadamard and de la Vallée Poussin show no zeros lie on Re(s) = 1, proving π(x) ~ x / ln x.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1914</div>
+                    <div class="timeline-text"><strong>Infinitely many zeros on the line:</strong> G. H. Hardy proves infinitely many non-trivial zeros have real part ½.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1948</div>
+                    <div class="timeline-text"><strong>Function-field analogue proved:</strong> André Weil settles the Riemann hypothesis over finite-field curves (and Deligne completes higher dimensions in 1974).</div>
+                </li>
+                <li>
+                    <div class="timeline-year">20 Nov 2026</div>
+                    <div class="timeline-text"><strong>Alpöge–Claude release:</strong> Levent Alpöge (Anthropic) releases a four-page note and ~17 million lines of Lean claiming a computer-checked proof.</div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section" id="impact">
+            <h2>Why It Matters</h2>
+            <div class="cards-2">
+                <div class="mini-card">
+                    <h3>Sharpest Prime Estimates</h3>
+                    <p>Hundreds of theorems in number theory are proved &ldquo;assuming RH,&rdquo; turning vague asymptotics into tight, explicit error bounds.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Cryptography &amp; Testing</h3>
+                    <p>Fast deterministic primality tests (like Miller&rsquo;s test) and bounds on integer factoring algorithms rely on RH and its generalizations.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Quantum Chaos</h3>
+                    <p>The spacing of zeta zeros astonishingly matches energy levels of heavy atomic nuclei and random matrices (Montgomery–Odlyzko law).</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Formalized AI Math</h3>
+                    <p>If verified against the standard statement, a Lean-checked proof of RH marks a watershed moment for human–AI collaboration in pure mathematics.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="status">
+            <h2>How AI Approached It &amp; Current Status</h2>
+            <div class="callout claimed">
+                <div class="callout-title">Status on 21 December 2026: AI-Assisted Proof Claimed</div>
+                <p>
+                    An AI-assisted proof has been released and checked by computer (Lean). <strong>The Clay prize has not
+                    been awarded</strong>; independent human audits are underway.
+                </p>
+            </div>
+            <p>
+                On 20 November 2026 <strong>Levent Alpöge</strong>, a mathematician at Anthropic, released a four-page
+                note and about <strong>17 million lines of Lean</strong>, a proof assistant where a computer checks every
+                logical step. He worked with Claude.
+            </p>
+            <p>
+                The idea, in outline: for a related kind of &ldquo;number system&rdquo; (function fields), the
+                hypothesis was already proved, and one method (Stepanov&rsquo;s) builds a helper object forced to
+                vanish many times. The new proof carries that idea over to ordinary integers using chains of
+                &ldquo;theta lifts.&rdquo; Alpöge credits Claude with suggesting how long the chain should be.
+            </p>
+            <p>
+                A computer check means the logic holds for the statement as written. Human mathematicians are still
+                working to understand and shorten the argument. A later study found that each of 58 steps it examined
+                uses a technique already in the literature.
+            </p>
+        </section>
+
+        <section class="content-section" id="sources">
+            <h2>Research Papers &amp; Sources</h2>
+            <ul class="ref-list">
+                <li>
+                    <a href="https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf">Bombieri (2000): Official Clay Problem Description (PDF)</a>
+                    <span class="ref-tag">Official PDF</span>
+                    <span class="ref-note">Rigorous statement of the hypothesis, historical context, and why it sits at the center of number theory.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1090/S0025-5718-1976-0457374-X">Schoenfeld (1976): Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II</a>
+                    <span class="ref-tag">Math. Comp.</span>
+                    <span class="ref-note">Derives the classic explicit prime-counting error bound assuming the Riemann hypothesis.</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/abs/2612.09198">Banks: a readable account of the Alpöge–Claude proof</a>
+                    <span class="ref-tag">arXiv</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/html/2612.00887v1">Which earlier techniques the proof recombines</a>
+                    <span class="ref-tag">arXiv</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/pdf/2611.38553">On proof, peer review and Lean</a>
+                    <span class="ref-tag">arXiv</span>
+                </li>
+                <li>
+                    <a href="https://arxiv.org/pdf/2612.08225">Organising a human audit of the Lean code</a>
+                    <span class="ref-tag">arXiv</span>
+                </li>
+                <li>
+                    <a href="https://github.com/lsernau/grh-lean">A more readable Lean edition</a>
+                    <span class="ref-tag">GitHub</span>
+                </li>
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Wikipedia: Riemann hypothesis</a>
+                    <span class="ref-tag">Overview</span>
+                </li>
+            </ul>
+        </section>
+
+        <nav class="pager" aria-label="Problem pagination">
+            <a href="poincare.html">
+                <span class="pager-dir">← Previous problem</span>
+                <span class="pager-title">#1 Poincaré Conjecture</span>
+            </a>
+            <a class="pager-next" href="navier-stokes.html">
+                <span class="pager-dir">Next problem →</span>
+                <span class="pager-title">#3 Navier–Stokes</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="index.html">All seven problems</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan. Built with help from Claude &amp; Antigravity. Linked papers and Wikipedia articles belong to their authors.</span>
+        </div>
+    </footer>
+</body>
+
+</html>

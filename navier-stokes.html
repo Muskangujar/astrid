@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Navier–Stokes · Millennium Prize Problem #3</title>
+    <meta name="description"
+        content="Interactive guide to the Navier–Stokes existence and smoothness problem: fluid vortex simulator, equations, history, AI blow-up claim status, and sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+    <script src="problems.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html">Index</a>
+                <a href="poincare.html">01 Poincaré</a>
+                <a href="riemann.html">02 Riemann</a>
+                <a href="navier-stokes.html" aria-current="page">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html">04 BSD</a>
+                <a href="yang-mills.html">05 Yang–Mills</a>
+                <a href="p-vs-np.html">06 P vs NP</a>
+                <a href="hodge.html">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="article-page">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">All 7 Problems</a>
+            <span>/</span>
+            <span>#3 Navier–Stokes</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-eyebrow">
+                <span>Problem #03</span>
+                <span>•</span>
+                <span class="badge badge-claimed">AI solution claimed</span>
+            </div>
+            <h1>Navier–Stokes Existence &amp; Smoothness</h1>
+            <p class="hero-lead">Can smooth fluid flow &ldquo;blow up&rdquo;?</p>
+            <div class="facts-grid">
+                <div class="fact">
+                    <div class="fact-label">Formulated</div>
+                    <div class="fact-value">1822–1845 (Navier &amp; Stokes)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Field</div>
+                    <div class="fact-value">PDEs &amp; Fluid Dynamics</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">2D case</div>
+                    <div class="fact-value">Solved (Ladyzhenskaya, 1969)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Prize status</div>
+                    <div class="fact-value">AI solution claimed, unaccepted</div>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">∇</div>
+        </section>
+
+        <nav class="toc-bar" aria-label="On this page">
+            <a href="#intuition">Basic understanding</a>
+            <a href="#interactive">Interactive lab</a>
+            <a href="#maths">The maths</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#impact">Why it matters</a>
+            <a href="#status">Status &amp; AI</a>
+            <a href="#sources">Read more</a>
+        </nav>
+
+        <section class="content-section" id="intuition">
+            <h2>Basic Understanding</h2>
+            <p>
+                Every swirl of cream in coffee, every gust of wind around a plane wing, and every ocean current obeys the
+                <strong>Navier–Stokes equations</strong>, basically Newton&rsquo;s <em>F = ma</em> applied to an
+                incompressible liquid or gas.
+            </p>
+            <p>
+                Engineers run these equations on supercomputers every day, and they work wonderfully. Yet mathematicians
+                have never been certain whether, starting from completely smooth, calm initial motion in 3D, a fluid
+                must stay smooth forever, or whether energy can concentrate into an infinitely tight, infinitely fast
+                whirlpool (a <strong>finite-time blow-up</strong>) where the equations break down.
+            </p>
+            <div class="callout analogy">
+                <div class="callout-title">Honey vs. Air</div>
+                <p>
+                    Viscosity (stickiness) fights back against wild spinning. Honey smooths out eddies instantly; thin
+                    air lets tiny vortices stretch and spin faster like a figure skater pulling in their arms. The
+                    Millennium problem asks: in 3D, does viscosity <em>always</em> win?
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="interactive">
+            <h2>Play With It: 2D Fluid &amp; Vortices</h2>
+            <p class="lead-note">
+                This box is a calm 2D toy (in 2D, blow-up is mathematically impossible). Click anywhere to drop a new
+                whirlpool, and adjust viscosity to watch thick fluid damp out fast vermilion tracers.
+            </p>
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">Interactive Vortex Sandbox</span>
+                    <span class="lab-hint">Click canvas to add whirlpools (max 6)</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="c_navier" width="680" height="310"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="navierThin">Thinner (lower ν)</button>
+                    <button class="btn btn-primary" type="button" id="navierThick">Thicker (higher ν)</button>
+                    <label class="slider-wrap">
+                        <span>Viscosity</span>
+                        <input type="range" id="navierSlider" min="0" max="100" value="22">
+                    </label>
+                    <button class="btn" type="button" id="navierReset">Reset</button>
+                </div>
+                <output class="lab-output" id="t_navier"></output>
+            </div>
+        </section>
+
+        <section class="content-section" id="maths">
+            <h2>The Maths</h2>
+            <p>For an incompressible viscous fluid with velocity field <em>u(x, t)</em> and pressure <em>p(x, t)</em>:</p>
+            <div class="math-block">∂u/∂t + (u·∇)u = −∇p + ν∇²u + f, &nbsp;&nbsp; ∇·u = 0</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                <em>Fluid acceleration</em> (left side) = <em>pressure push</em> + <em>viscous friction</em> + <em>external stir</em> (right side).
+                The second rule, <code>∇·u = 0</code>, simply says fluid cannot pile up or vanish: whatever volume enters a tiny box must leave it at the same rate.
+            </div>
+            <div class="glossary">
+                <div class="glossary-item"><span class="sym">∂u/∂t</span>How fast fluid velocity changes at a fixed spot.</div>
+                <div class="glossary-item"><span class="sym">(u·∇)u</span>Self-advection: the nonlinear term that feeds turbulence.</div>
+                <div class="glossary-item"><span class="sym">−∇p</span>Pressure gradient pushing fluid from high to low pressure.</div>
+                <div class="glossary-item"><span class="sym">ν∇²u</span>Viscous diffusion smoothing sharp velocity differences.</div>
+                <div class="glossary-item"><span class="sym">f</span>External body force (e.g., gravity or a smooth stirrer).</div>
+                <div class="glossary-item"><span class="sym">∇·u = 0</span>Incompressibility: fluid neither bunches up nor disappears.</div>
+            </div>
+            <div class="math-example">
+                <p class="math-example-label">Tiny concrete check: the tug-of-war</p>
+                <p>
+                    Watch the two rival terms: <code>(u·∇)u</code> lets fast fluid ram into slow fluid and create sharp
+                    eddies (the nonlinear villain). Meanwhile, <code>ν∇²u</code> acts like averaging with neighbors to
+                    smooth out those sharp jumps (the sticky hero). If you shrink the whirlpool in half, the villain
+                    multiplies faster in 3D than in 2D, which is why 2D flows always stay smooth while 3D remains so hard.
+                </p>
+            </div>
+            <h3>The Subtle Clay Prize Fine Print</h3>
+            <p>
+                The official Millennium problem asks you to prove <em>either</em> global smooth existence <strong>or</strong>
+                a finite-time blow-up counterexample. It critically distinguishes between the <strong>unforced</strong>
+                case (<em>f = 0</em>) and the <strong>forced</strong> case (smooth, rapidly decaying external force
+                <em>f</em>). Matching every regularity and decay requirement of the Clay statement is essential for any
+                claimed counterexample.
+            </p>
+        </section>
+
+        <section class="content-section" id="timeline">
+            <h2>History &amp; Milestones</h2>
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-year">1822–1845</div>
+                    <div class="timeline-text"><strong>Equations derived:</strong> Claude-Louis Navier (1822) and George Gabriel Stokes (1845) formulate the modern equations of viscous fluid flow.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1934</div>
+                    <div class="timeline-text"><strong>Weak solutions:</strong> Jean Leray proves global &ldquo;weak&rdquo; solutions exist in 3D, leaving open whether singularities appear.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1969</div>
+                    <div class="timeline-text"><strong>2D settled:</strong> Olga Ladyzhenskaya establishes global existence and uniqueness of smooth solutions in two dimensions.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1982</div>
+                    <div class="timeline-text"><strong>Caffarelli–Kohn–Nirenberg</strong> show any hypothetical singular set in 3D must be extremely small (zero 1D Hausdorff measure).</div>
+                </li>
+                <li>
+                    <div class="timeline-year">Sep 2026</div>
+                    <div class="timeline-text"><strong>OpenAI blow-up claim:</strong> OpenAI announces ~10,000 AI agents constructed a forced 3D blow-up checked in Lean; critics examine exact formalization fidelity.</div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section" id="impact">
+            <h2>Why It Matters</h2>
+            <div class="cards-2">
+                <div class="mini-card">
+                    <h3>Weather &amp; Climate Models</h3>
+                    <p>Global forecasting relies on discretizing Navier–Stokes; understanding energy cascades clarifies the mathematical limits of predictability.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Aviation &amp; Engineering</h3>
+                    <p>Drag, lift, turbine efficiency, and blood flow through arteries all hinge on controlling transition from smooth laminar flow to turbulence.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Nonlinear PDE Theory</h3>
+                    <p>Solving Navier–Stokes requires mastering &ldquo;supercritical&rdquo; scaling, the same barrier confronting general relativity and plasma physics.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Auto-Formalization Pitfalls</h3>
+                    <p>The debate around Lean-to-prose fidelity highlights a new frontier: ensuring automated proofs formalize the exact intended theorem, not a subtly altered one.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="status">
+            <h2>Status &amp; How AI Fits In</h2>
+            <div class="callout claimed">
+                <div class="callout-title">Status on 21 December 2026: AI Solution Claimed, Not Yet Accepted</div>
+                <p>
+                    OpenAI reported on <strong>8 September 2026</strong> that roughly <strong>10,000 AI agents</strong>
+                    built a flow, pushed by a smooth outside force, that blows up in finite time, and checked the proof
+                    in Lean.
+                </p>
+            </div>
+            <p>
+                A later paper questioned whether the Lean formalization faithfully matches the written proof and every
+                condition of the Clay problem statement. As of December 2026, independent mathematical review is still
+                ongoing and the Millennium Prize has not been awarded.
+            </p>
+        </section>
+
+        <section class="content-section" id="sources">
+            <h2>Research Papers &amp; Sources</h2>
+            <ul class="ref-list">
+                <li>
+                    <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Fefferman (2000): Official Clay Problem Description (PDF)</a>
+                    <span class="ref-tag">Official PDF</span>
+                    <span class="ref-note">Sets out the exact smoothness, energy, and forcing conditions required to win the Millennium Prize.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1007/BF02547354">Leray (1934): Sur le mouvement d&rsquo;un liquide visqueux emplissant l&rsquo;espace</a>
+                    <span class="ref-tag">Acta Math.</span>
+                    <span class="ref-note">Foundational paper introducing weak solutions for 3D incompressible Navier–Stokes flow.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1002/cpa.3160350604">Caffarelli, Kohn &amp; Nirenberg (1982): Partial regularity of suitable weak solutions</a>
+                    <span class="ref-tag">CPAM</span>
+                    <span class="ref-note">Proves any hypothetical singular points in 3D space-time must have zero 1D Hausdorff measure.</span>
+                </li>
+                <li>
+                    <a href="https://openai.com/index/navier-stokes-solution/">OpenAI: how the proof was found</a>
+                    <span class="ref-tag">Announcement</span>
+                </li>
+                <li>
+                    <a href="https://github.com/openai/NavierStokesAndEuler">GitHub: Lean formalisation (NavierStokesAndEuler)</a>
+                    <span class="ref-tag">Lean</span>
+                </li>
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness">Wikipedia: Navier–Stokes existence and smoothness</a>
+                    <span class="ref-tag">Overview</span>
+                </li>
+            </ul>
+        </section>
+
+        <nav class="pager" aria-label="Problem pagination">
+            <a href="riemann.html">
+                <span class="pager-dir">← Previous problem</span>
+                <span class="pager-title">#2 Riemann Hypothesis</span>
+            </a>
+            <a class="pager-next" href="birch-swinnerton-dyer.html">
+                <span class="pager-dir">Next problem →</span>
+                <span class="pager-title">#4 Birch and Swinnerton-Dyer</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="index.html">All seven problems</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan. Built with help from Claude &amp; Antigravity.</span>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>P vs NP · Millennium Prize Problem #6</title>
+    <meta name="description"
+        content="Interactive guide to the P vs NP problem: subset sum simulator, computational complexity classes, history, impact on cryptography and AI, and sources.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script src="site.js" defer></script>
+    <script src="meteor-grid.js" defer></script>
+    <script src="problems.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="nav-inner">
+            <a class="brand" href="index.html">
+                <span>Millennium</span>
+                <span class="brand-edition">I–VII</span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Millennium Prize Problems">
+                <a href="index.html">Index</a>
+                <a href="poincare.html">01 Poincaré</a>
+                <a href="riemann.html">02 Riemann</a>
+                <a href="navier-stokes.html">03 Navier–Stokes</a>
+                <a href="birch-swinnerton-dyer.html">04 BSD</a>
+                <a href="yang-mills.html">05 Yang–Mills</a>
+                <a href="p-vs-np.html" aria-current="page">06 P vs NP</a>
+                <a href="hodge.html">07 Hodge</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme"></button>
+                <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="article-page">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">All 7 Problems</a>
+            <span>/</span>
+            <span>#6 P vs NP</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-eyebrow">
+                <span>Problem #06</span>
+                <span>•</span>
+                <span class="badge badge-open">Open</span>
+            </div>
+            <h1>P vs NP</h1>
+            <p class="hero-lead">If checking is quick, is solving quick too?</p>
+            <div class="facts-grid">
+                <div class="fact">
+                    <div class="fact-label">Formalized</div>
+                    <div class="fact-value">1971 (Cook &amp; Levin)</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Field</div>
+                    <div class="fact-value">Complexity Theory</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Expert consensus</div>
+                    <div class="fact-value">Most suspect P ≠ NP</div>
+                </div>
+                <div class="fact">
+                    <div class="fact-label">Prize status</div>
+                    <div class="fact-value">Completely open</div>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">NP</div>
+        </section>
+
+        <nav class="toc-bar" aria-label="On this page">
+            <a href="#intuition">Basic understanding</a>
+            <a href="#interactive">Interactive lab</a>
+            <a href="#maths">The maths</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#impact">Why it matters</a>
+            <a href="#status">Status &amp; AI</a>
+            <a href="#sources">Read more</a>
+        </nav>
+
+        <section class="content-section" id="intuition">
+            <h2>Basic Understanding</h2>
+            <p>
+                Think of a giant Sudoku puzzle, a jigsaw, or a timetable for a university. If someone hands you a
+                finished solution, checking that every rule is satisfied takes just seconds. Finding that solution
+                yourself can feel catastrophically harder.
+            </p>
+            <div class="callout analogy">
+                <div class="callout-title">Creativity vs. Verification</div>
+                <p>
+                    <strong>P</strong> is the class of problems computers can <em>solve</em> quickly (in polynomial
+                    time). <strong>NP</strong> is the class whose answers can be <em>verified</em> quickly. We know
+                    P ⊆ NP, because if you can solve something fast, you can check it fast. The million-dollar question
+                    asks whether there is a hidden universal shortcut making solving just as fast as checking, or
+                    whether some problems are genuinely hard to crack forever.
+                </p>
+            </div>
+        </section>
+
+        <section class="content-section" id="interactive">
+            <h2>Play With It: Subset Sum Explosion</h2>
+            <p class="lead-note">
+                In <a href="https://en.wikipedia.org/wiki/Subset_sum_problem">Subset Sum</a> (an NP-complete problem),
+                given a list of integers, does some subset add up to the target? Checking a candidate takes at most
+                <em>n</em> additions, while brute force explodes as <em>2ⁿ − 1</em>!
+            </p>
+            <div class="lab">
+                <div class="lab-header">
+                    <span class="lab-title">Checking Time vs. Search Space</span>
+                    <span class="lab-hint">Add numbers to watch 2ⁿ skyrocket</span>
+                </div>
+                <div class="canvas-frame">
+                    <canvas id="c_pnp" width="680" height="310"></canvas>
+                </div>
+                <div class="controls-bar">
+                    <button class="btn" type="button" id="pnpLess">Fewer numbers</button>
+                    <button class="btn btn-primary" type="button" id="pnpMore">More numbers</button>
+                    <label class="slider-wrap">
+                        <span>Count n</span>
+                        <input type="range" id="pnpSlider" min="4" max="18" value="10">
+                    </label>
+                </div>
+                <output class="lab-output" id="t_pnp"></output>
+            </div>
+        </section>
+
+        <section class="content-section" id="maths">
+            <h2>The Maths</h2>
+            <p>A language <em>L ⊆ {0, 1}*</em> belongs to <strong>P</strong> if a deterministic Turing machine decides membership in time <em>O(nᵏ)</em> for some constant <em>k</em>. It belongs to <strong>NP</strong> if there is a polynomial-time verifier <em>V</em> such that:</p>
+            <div class="math-block">x ∈ L  ⇔  ∃ w (|w| ≤ poly(|x|)) such that V(x, w) = 1</div>
+            <div class="math-read">
+                <strong>In plain words</strong>
+                A &ldquo;yes&rdquo; puzzle instance <em>x</em> is in <strong>NP</strong> when a short hint or finished
+                answer <em>w</em> (called a witness) exists, and a quick checker program <em>V</em> can inspect
+                <em>(x, w)</em> and confirm &ldquo;correct&rdquo; in polynomial time.
+            </div>
+            <p>The entire problem boils down to a single question:</p>
+            <div class="math-block">P ?= NP</div>
+            <div class="glossary">
+                <div class="glossary-item"><span class="sym">P</span>Fast to solve (e.g., sorting lists, shortest paths, checking if a number is prime).</div>
+                <div class="glossary-item"><span class="sym">NP</span>Fast to verify (e.g., Sudoku, scheduling, protein folding models, SAT, Subset Sum).</div>
+                <div class="glossary-item"><span class="sym">NP-complete</span>The hardest problems in NP. Solving just <em>one</em> of them in polynomial time proves P = NP!</div>
+            </div>
+            <div class="math-example">
+                <p class="math-example-label">Tiny concrete check: polynomial vs. exponential</p>
+                <p>
+                    Suppose checking an answer takes <code>n²</code> steps (in <strong>P</strong>), while searching all
+                    subsets takes <code>2ⁿ</code> steps. At <code>n = 10</code>, that is <code>100</code> checks vs.
+                    <code>1,024</code> tries (both instant). At <code>n = 60</code>, checking takes <code>3,600</code>
+                    steps (microseconds), while <code>2⁶⁰</code> exceeds a billion billion tries (decades of computing).
+                </p>
+            </div>
+            <h3>Why Proving P ≠ NP Is So Slippery</h3>
+            <p>
+                Decades of effort revealed three famous &ldquo;barriers&rdquo; explaining why ordinary proof techniques
+                fail: <strong>relativization</strong> (Baker–Gill–Solovay, 1975), <strong>natural proofs</strong>
+                (Razborov–Rudich, 1997), and <strong>algebrization</strong> (Aaronson–Wigderson, 2008). Any successful
+                proof must bypass all three simultaneously.
+            </p>
+        </section>
+
+        <section class="content-section" id="timeline">
+            <h2>History &amp; Milestones</h2>
+            <ol class="timeline">
+                <li>
+                    <div class="timeline-year">1956</div>
+                    <div class="timeline-text"><strong>Gödel&rsquo;s letter</strong> to John von Neumann informally asks whether finding a mathematical proof of length <em>n</em> can be automated much faster than brute force.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1971</div>
+                    <div class="timeline-text"><strong>Cook–Levin theorem:</strong> Stephen Cook (and independently Leonid Levin) proves Boolean Satisfiability (SAT) is NP-complete.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1972</div>
+                    <div class="timeline-text"><strong>Karp&rsquo;s 21 problems:</strong> Richard Karp shows everyday puzzles like Clique, Knapsack, Hamiltonian Cycle, and Graph Coloring are all NP-complete.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">1975–2008</div>
+                    <div class="timeline-text"><strong>The three barriers</strong> prove why standard diagonalization, circuit lower bounds, and algebraic methods cannot settle P vs NP alone.</div>
+                </li>
+                <li>
+                    <div class="timeline-year">2026</div>
+                    <div class="timeline-text"><strong>Still open:</strong> AI labs report advances on related complexity questions, but P vs NP itself remains completely unresolved.</div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="content-section" id="impact">
+            <h2>Why It Matters</h2>
+            <div class="cards-2">
+                <div class="mini-card">
+                    <h3>If P = NP (Shockwave)</h3>
+                    <p>Most modern public-key cryptography collapses overnight, yet finding optimal schedules, drug designs, and even short mathematical proofs becomes automatable.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>If P ≠ NP (Reassurance)</h3>
+                    <p>Mathematical creativity cannot be trivially replaced by fast brute-force shortcuts, and the theoretical foundations of secure cryptography stay intact.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>The Map of Hardness</h3>
+                    <p>Even without a final answer, NP-completeness lets engineers spot hard problems immediately and turn to clever heuristics or approximations instead.</p>
+                </div>
+                <div class="mini-card">
+                    <h3>Limits of Computation</h3>
+                    <p>P vs NP sits at the core of our understanding of what both classical computers and AI systems can efficiently discover.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="status">
+            <h2>Status &amp; How AI Fits In</h2>
+            <div class="callout open">
+                <div class="callout-title">Status on 21 December 2026: Open</div>
+                <p>
+                    <strong>No AI or human solution is known.</strong> In 2026 AI companies announced results on related
+                    complexity questions, which do not settle P vs NP itself.
+                </p>
+            </div>
+            <p class="lead-note">
+                Most computer scientists believe <strong>P ≠ NP</strong>, but proving a negative across every conceivable
+                algorithm in the universe remains one of the deepest challenges in human thought.
+            </p>
+        </section>
+
+        <section class="content-section" id="sources">
+            <h2>Research Papers &amp; Sources</h2>
+            <ul class="ref-list">
+                <li>
+                    <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Cook (2000): Official Clay Problem Description (PDF)</a>
+                    <span class="ref-tag">Official PDF</span>
+                    <span class="ref-note">Defines P, NP, NP-completeness, and the formal criterion for resolving the Millennium Prize.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1145/800157.805047">Cook (1971): The complexity of theorem-proving procedures</a>
+                    <span class="ref-tag">STOC</span>
+                    <span class="ref-note">Establishes the Cook–Levin theorem showing Boolean satisfiability (SAT) is NP-complete.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1007/978-1-4684-2001-2_9">Karp (1972): Reducibility Among Combinatorial Problems</a>
+                    <span class="ref-tag">Springer</span>
+                    <span class="ref-note">Proves 21 classic problems (Clique, Subset Sum, Graph Coloring, etc.) are all NP-complete.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1137/0204037">Baker, Gill &amp; Solovay (1975): Relativizations of the P =? NP Question</a>
+                    <span class="ref-tag">SIAM J. Comp.</span>
+                    <span class="ref-note">Establishes the relativization barrier ruling out ordinary diagonalization arguments.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1006/jcss.1997.1494">Razborov &amp; Rudich (1997): Natural Proofs</a>
+                    <span class="ref-tag">JCSS</span>
+                    <span class="ref-note">Shows why typical circuit lower-bound proofs collide with modern cryptography.</span>
+                </li>
+                <li>
+                    <a href="https://doi.org/10.1145/1490270.1490272">Aaronson &amp; Wigderson (2009): Algebrization: A New Barrier in Complexity Theory</a>
+                    <span class="ref-tag">ACM TOCT</span>
+                    <span class="ref-note">Identifies the third major barrier blocking standard algebraic proof techniques.</span>
+                </li>
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/P_versus_NP_problem">Wikipedia: P versus NP problem</a>
+                    <span class="ref-tag">Overview</span>
+                </li>
+            </ul>
+        </section>
+
+        <nav class="pager" aria-label="Problem pagination">
+            <a href="yang-mills.html">
+                <span class="pager-dir">← Previous problem</span>
+                <span class="pager-title">#5 Yang–Mills &amp; Mass Gap</span>
+            </a>
+            <a class="pager-next" href="hodge.html">
+                <span class="pager-dir">Next problem →</span>
+                <span class="pager-title">#7 Hodge Conjecture</span>
+            </a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="index.html">All seven problems</a></li>
+                <li><a href="https://medium.com/@muskangujar_">Medium</a></li>
+                <li><a class="footer-email" href="mailto:muskangujar220104@gmail.com">muskangujar220104@gmail.com</a></li>
+            </ul>
+            <span>© 2026 Muskan. Built with help from Claude &amp; Antigravity.</span>
+        </div>
+    </footer>
+</body>
+
+</html>
